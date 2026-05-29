@@ -1,0 +1,8 @@
+# /etc/default/kk-can — override on other boards if needed
+CAN_INTERFACE=can0
+CAN_BITRATE=1000000
+CAN_OSCILLATOR_HZ=16000000
+CAN_INTERRUPT_GPIO=24
+DT_OVERLAY=mcp2515-can0
+ROS_DISTRO=jazzy
+KK_WS=/home/kk/kk_ws

@@ -1,0 +1,21 @@
+[Unit]
+Description=ROS 2 SocketCAN bridge (ros2_socketcan)
+After=network-online.target can0-setup.service
+Wants=network-online.target
+Requires=can0-setup.service
+
+[Service]
+Type=simple
+User=@INSTALL_USER@
+Group=@INSTALL_USER@
+Environment=HOME=/home/@INSTALL_USER@
+EnvironmentFile=-/etc/default/kk-can
+WorkingDirectory=@WORKSPACE@
+ExecStart=/usr/local/sbin/kk-can-ros-launch.sh
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
