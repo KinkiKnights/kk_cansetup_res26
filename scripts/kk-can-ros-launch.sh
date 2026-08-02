@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -eo pipefail
 
 # shellcheck disable=SC1091
 [[ -f /etc/default/kk-can ]] && source /etc/default/kk-can
